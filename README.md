@@ -6,7 +6,8 @@ Welcome to my web development project repository. This space tracks my progressi
 
 | Project Name | Core Concepts Covered | Live Deployment |
 | :--- | :--- | :--- |
-| **01: Color Picker** | Flexbox, CSS Variables, `classList.toggle` | [View Live Application](https://milanjosipovic.github.io/Gemini-Projects/01-Color-Picker/) |
+| **01: Color Picker** | Flexbox, CSS Variables, `classList.toggle` | [View Live Application](https://github.io) |
+| **02: Dynamic Buttons** | Arrays, `forEach` loops, `createElement()`, DOM appending | [View Live Application](https://github.io) |
 
 ## 🛠️ Built With
 - **Frontend Core**: HTML5, CSS3, Modern JavaScript (ES6+)
