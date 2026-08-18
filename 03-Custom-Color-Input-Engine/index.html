@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+      #inputField,
+      #submitButton {
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <input type="text" id="inputField" placeholder="Enter text" />
+      <button id="submitButton">Submit</button>
+    </div>
+    <script>
+      const container = document.querySelector(".container");
+      const inputField = document.getElementById("inputField");
+      const submitButton = document.getElementById("submitButton");
+      submitButton.addEventListener("click", () => {
+        const inputValue = inputField.value;
+        container.style.backgroundColor = inputValue;
+      });
+    </script>
+  </body>
+</html>
