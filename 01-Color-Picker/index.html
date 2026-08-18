@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>
+      :root {
+        /* Default Light Mode Colors */
+        --bg-main: #f8f9fa;
+        --bg-card: white;
+        --text-main: #2c3e50;
+        --toggle-btn-bg: #2c3e50;
+        --toggle-btn-text: white;
+      }
+
+      /* 1. When this class is added to the container, colors switch instantly */
+      .box-container.dark-theme {
+        --bg-main: #1a1a1a;
+        --bg-card: #2d2d2d;
+        --text-main: #f8f9fa;
+        --toggle-btn-bg: #f8f9fa;
+        --toggle-btn-text: #1a1a1a;
+      }
+
+      .box-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: var(--bg-main);
+        font-family: system-ui, sans-serif;
+        transition: background-color 0.3s ease;
+      }
+
+      .button-group {
+        display: flex;
+        flex-direction: column; /* Stacks the toggle button nicely */
+        align-items: center;
+        gap: 16px;
+        background: var(--bg-card); /* Uses variable to flip white/gray */
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease;
+      }
+
+      .toggle-btn {
+        padding: 12px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background-color: var(--toggle-btn-bg);
+        color: var(--toggle-btn-text);
+        transition: all 0.2s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box-container">
+      <div class="button-group">
+        <!-- <button class="green-btn">Turn Green</button>
+        <button class="gray-btn">Turn Gray</button>
+        <button class="blue-btn">Turn Blue</button> -->
+        <button class="toggle-btn">Switch to Dark Mode</button>
+      </div>
+    </div>
+
+    <script>
+      const container = document.querySelector(".box-container");
+      const toggleButton = document.querySelector(".toggle-btn");
+
+      toggleButton.addEventListener("click", () => {
+        container.classList.toggle("dark-theme");
+
+        if (container.classList.contains("dark-theme")) {
+          toggleButton.textContent = "Switch to Light Mode";
+        } else {
+          toggleButton.textContent = "Switch to Dark Mode";
+        }
+      });
+    </script>
+  </body>
+</html>
