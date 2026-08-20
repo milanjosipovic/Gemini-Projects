@@ -21,6 +21,9 @@
         transform-style: preserve-3d;
         transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         cursor: pointer;
+        /* Code box-shadow and border-radius added by Copilot */
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
       }
       .card.flipped {
         transform: rotateY(180deg);
@@ -37,13 +40,20 @@
         font-size: 2rem;
         color: white;
         border-radius: 10px;
+        /* Code top and left and box-shadow added by Copilot */
+        top: 0;
+        left: 0;
+        box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
       }
       .card-front {
+        /* Code transform added by Copilot */
+        transform: rotateY(0deg) translateZ(1px);
         background-color: #ff6f61;
       }
       .card-back {
         background-color: #4caf50;
-        transform: rotateY(180deg);
+        /* Code translateZ added by Copilot */
+        transform: rotateY(180deg) translateZ(1px);
       }
     </style>
   </head>
