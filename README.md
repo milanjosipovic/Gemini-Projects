@@ -9,6 +9,7 @@ Welcome to my web development project repository. This space tracks my progressi
 | **01: Color Picker** | Flexbox, CSS Variables, `classList.toggle` | [View Live Application](https://milanjosipovic.github.io/Gemini-Projects/01-Color-Picker/) |
 | **02: Dynamic Buttons** | Arrays, `forEach` loops, `createElement()`, DOM appending | [View Live Application](https://milanjosipovic.github.io/Gemini-Projects/02-Dynamic-Buttons/) |
 | **03: Custom Color Input Engine** | Flexbox, `querySelector()`, `getElementById()`, DOM appending | [View Live Application](https://milanjosipovic.github.io/Gemini-Projects/03-Custom-Color-Input-Engine/) |
+| **04: Interactive Flipping Card** | CSS 3D Transforms, `preserve-3d`, `backface-visibility`, `classList.toggle` | [View Live Application](https://milanjosipovic.github.io/Gemini-Projects/04-Interactive-Flipping-Card/) |
 
 ## 🛠️ Built With
 - **Frontend Core**: HTML5, CSS3, Modern JavaScript (ES6+)
