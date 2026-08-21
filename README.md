@@ -10,6 +10,7 @@ Welcome to my web development project repository. This space tracks my progressi
 | **02: Dynamic Buttons** | Arrays, `forEach` loops, `createElement()`, DOM appending | [View Live Application](https://milanjosipovic.github.io/Gemini-Projects/02-Dynamic-Buttons/) |
 | **03: Custom Color Input Engine** | Flexbox, `querySelector()`, `getElementById()`, DOM appending | [View Live Application](https://milanjosipovic.github.io/Gemini-Projects/03-Custom-Color-Input-Engine/) |
 | **04: Interactive Flipping Card** | CSS 3D Transforms, `preserve-3d`, `backface-visibility`, `classList.toggle` | [View Live Application](https://milanjosipovic.github.io/Gemini-Projects/04-Interactive-Flipping-Card/) |
+| **05: Open Digital Garden** | CSS Grid Layout, `.filter()`, `.includes()`, Event Listeners, Dynamic InnerHTML | [View Live Application](https://milanjosipovic.github.io/Gemini-Projects/05-Open-Digital-Garden/) |
 
 ## 🛠️ Built With
 - **Frontend Core**: HTML5, CSS3, Modern JavaScript (ES6+)
