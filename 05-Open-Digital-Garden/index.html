@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Digital Garden</title>
+    <style>
+      .wrapper {
+        background-color: lightsalmon;
+      }
+      .content {
+        display: grid;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .search {
+        width: 100%;
+        padding: 1rem;
+        box-sizing: border-box;
+      }
+      .note {
+        padding: 1rem;
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrapper">
+      <section class="content">
+        <input type="text" class="search" />
+        <div class="note"></div>
+      </section>
+    </main>
+    <script>
+      const notesContainer = document.querySelector(".note");
+      const searchInput = document.querySelector(".search");
+      const gardenNotes = [
+        {
+          title: "Open Source Mindset",
+          category: "Philosophy",
+          content: "Share yor work early...",
+        },
+        {
+          title: "Digital Garden",
+          category: "Philosophy",
+          content: "A digital garden is a collection of notes...",
+        },
+        {
+          title: "Zettelkasten",
+          category: "Methodology",
+          content:
+            "A Zettelkasten is a personal knowledge management system...",
+        },
+      ];
+
+      function renderNotes(notesToDisplay) {
+        notesContainer.innerHTML = "";
+
+        notesToDisplay.forEach((note) => {
+          const card = document.createElement("div");
+          card.className = "note-card";
+          card.innerHTML = `
+                <h3>${note.title}</h3>
+                <span>${note.category}</span>
+                <p>${note.content}</p>
+            `;
+          notesContainer.appendChild(card);
+        });
+      }
+      renderNotes(gardenNotes);
+
+      searchInput.addEventListener("input", (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+
+        const filteredNotes = gardenNotes.filter((note) => {
+          return (
+            note.title.toLowerCase().includes(searchTerm) ||
+            note.category.toLowerCase().includes(searchTerm) ||
+            note.content.toLowerCase().includes(searchTerm)
+          );
+        });
+        renderNotes(filteredNotes);
+      });
+    </script>
+  </body>
+</html>
