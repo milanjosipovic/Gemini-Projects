@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Botanical Task Planner</title>
+    <style>
+      body {
+        background-color: wheat;
+      }
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 50px auto 0 auto;
+        background-color: #e2725b;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        max-width: 400px;
+        padding: 24px;
+      }
+      input {
+        padding: 10px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border: none;
+      }
+      .addTaskButton {
+        padding: 10px 20px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="headline">
+      <h1>🌿 Botanical Task Planner 🌿</h1>
+    </header>
+    <section class="wrapper">
+      <input
+        class="inputField"
+        type="text"
+        placeholder="Type a new seedling..."
+      />
+      <button class="addTaskButton">Plant Seed 🌱</button>
+      <ul class="taskList"></ul>
+    </section>
+    <script>
+      const inputField = document.querySelector(".inputField");
+      const addTaskButton = document.querySelector(".addTaskButton");
+      const taskList = document.querySelector(".taskList");
+      // 1. STATE HYDRATION: Check for saved data on boot
+      const savedSeeds = localStorage.getItem("seeds");
+      const seeds = savedSeeds ? JSON.parse(savedSeeds) : [];
+
+      // 2. THE RENDER ENGINE
+      function renderSeeds() {
+        taskList.innerHTML = "";
+
+        seeds.forEach((seed) => {
+          const li = document.createElement("li");
+          li.innerHTML = `
+                    <span>🌱 ${seed.text}</span>
+                    <button class="weed-btn" onclick="weedSeed(${seed.id})">🗑️</button>
+                    `;
+          taskList.appendChild(li);
+        });
+      }
+
+      // 3. INITIAL RUN ON PAGE BOOT
+      renderSeeds();
+
+      // 4. ADD TASK LISTENER
+      addTaskButton.addEventListener("click", () => {
+        const seedText = inputField.value.trim();
+
+        if (seedText) {
+          const newSeed = {
+            id: Date.now(),
+            text: seedText,
+            completed: false,
+          };
+
+          seeds.push(newSeed);
+          localStorage.setItem("seeds", JSON.stringify(seeds));
+          // 🛠️ FIX: Re-render the screen so the fresh seed shows up instantly!
+          renderSeeds();
+        }
+
+        inputField.value = "";
+      });
+
+      // 🛠️ FIX: Moved outside the click listener so the HTML onclick trigger can see it!
+      function weedSeed(seedId) {
+        const seedIndex = seeds.findIndex((seed) => seed.id === seedId);
+        if (seedIndex !== -1) {
+          seeds.splice(seedIndex, 1); // Extract the item out of our data array
+          localStorage.setItem("seeds", JSON.stringify(seeds)); // Sync up database
+          renderSeeds(); // Redraw the UI
+        }
+      }
+    </script>
+  </body>
+</html>
